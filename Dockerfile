@@ -36,3 +36,6 @@ EXPOSE 27778
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
   CMD curl -f http://localhost:27778/actuator/health || exit 1
 ENTRYPOINT ["java", "-jar", "app.jar"]
+
+# Default stage: promotes meta as the default build target
+FROM meta
